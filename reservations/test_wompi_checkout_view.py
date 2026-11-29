@@ -273,12 +273,22 @@ class WompiCheckoutViewTests(TestCase):
             'name="redirect-url"',
         )
 
+    
+    @override_settings(WOMPI_PUBLIC_BASE_URL="")
     def test_checkout_omits_redirect_without_public_https_origin(self):
         response = self.client.get(self.url)
 
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.context["checkout"]["redirect_url"], "")
-        self.assertNotContains(response, 'name="redirect-url"')
+
+        self.assertEqual(
+            response.context["checkout"]["redirect_url"],
+            "",
+        )
+
+        self.assertNotContains(
+            response,
+            'name="redirect-url"',
+        )
 
 
     def test_redirect_url_does_not_change_payment_status(self):
