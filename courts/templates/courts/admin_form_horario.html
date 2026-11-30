@@ -1,0 +1,15 @@
+{% extends 'users/admin_base.html' %}
+{% load static %}
+{% block title %}{% if editing %}Editar{% else %}Agregar{% endif %} horario{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'courts/css/admin_courts.css' %}?v=6">{% endblock %}
+{% block main_class %}admin-courts-page{% endblock %}
+{% block content %}
+<section class="admin-form-card">
+    <h1>{% if editing %}Editar{% else %}Agregar{% endif %} horario</h1>
+    <p class="admin-form-subtitle">{{ court.venue.venue_name }} · {{ court.court_name }}</p>
+    <form method="post" novalidate>{% csrf_token %}{{ form.non_field_errors }}
+        {% for field in form %}<div class="admin-form-group{% if field.field.widget.input_type == 'checkbox' %} admin-check-group{% endif %}">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endfor %}
+        <div class="admin-form-actions"><a href="{% url 'courts:admin_horarios_cancha' court.pk %}" class="admin-cancel-btn">Cancelar</a><button type="submit" class="admin-save-btn">Guardar horario</button></div>
+    </form>
+</section>
+{% endblock %}

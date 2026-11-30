@@ -1,0 +1,30 @@
+{% extends 'users/admin_base.html' %}
+{% load static %}
+{% block title %}Nueva cancha{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'courts/css/admin_courts.css' %}?v=6">{% endblock %}
+{% block main_class %}admin-courts-page{% endblock %}
+{% block content %}
+<section class="admin-form-card">
+    <h1>Nueva cancha</h1>
+    <p class="admin-form-subtitle">{{ venue.venue_name }}</p>
+    <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% for field in form %}
+            {% if field.name != 'remove_image' %}
+            <div class="admin-form-group">
+                {{ field.label_tag }}
+                {% if field.name == 'image' %}
+                <div class="admin-image-picker">{{ field }}<label for="{{ field.id_for_label }}" class="admin-file-btn">Seleccionar archivo</label><span class="admin-file-name">Opcional</span></div>
+                {% else %}{{ field }}{% endif %}
+                {{ field.errors }}
+            </div>
+            {% endif %}
+        {% endfor %}
+        <div class="admin-form-actions">
+            <a href="{% url 'courts:admin_canchas' %}" class="admin-cancel-btn">Cancelar</a>
+            <button type="submit" class="admin-save-btn">Crear cancha</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

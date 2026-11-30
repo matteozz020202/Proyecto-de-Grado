@@ -1,5 +1,7 @@
 from django import forms
-from .models import Court,Venue
+from decimal import Decimal
+
+from .models import Court, CourtSchedule, Venue
 
 
 class ImageAdminForm(forms.ModelForm):
@@ -79,3 +81,37 @@ class CourtForm(ImageAdminForm):
             "description":forms.Textarea(attrs={"class":"form-control","rows":4,"placeholder":"Descripción de la cancha"}),
             "image":forms.FileInput(attrs={"class":"image-file-input","accept":"image/jpeg,image/png,image/webp"})
         }
+
+    def clean_price_per_hour(self):
+        price = self.cleaned_data["price_per_hour"]
+        if price <= Decimal("0"):
+            raise forms.ValidationError("El precio por hora debe ser mayor que cero.")
+        return price
+
+
+class CourtScheduleForm(forms.ModelForm):
+    class Meta:
+        model = CourtSchedule
+        fields = ["day_of_week", "start_time", "end_time", "slot_duration_minutes", "is_active"]
+        labels = {"day_of_week": "Día de la semana", "start_time": "Hora de inicio", "end_time": "Hora de finalización", "slot_duration_minutes": "Duración de cada turno (minutos)", "is_active": "Horario activo"}
+        widgets = {"day_of_week": forms.Select(attrs={"class": "form-select"}), "start_time": forms.TimeInput(attrs={"class": "form-control", "type": "time"}), "end_time": forms.TimeInput(attrs={"class": "form-control", "type": "time"}), "slot_duration_minutes": forms.NumberInput(attrs={"class": "form-control", "min": "1", "max": "1440"}), "is_active": forms.CheckboxInput()}
+
+    def __init__(self, *args, court=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.court = court or getattr(self.instance, "court", None)
+
+    def clean(self):
+        cleaned = super().clean()
+        day, start, end = cleaned.get("day_of_week"), cleaned.get("start_time"), cleaned.get("end_time")
+        duration = cleaned.get("slot_duration_minutes")
+        if duration and duration > 1440:
+            self.add_error("slot_duration_minutes", "La duración no puede superar 1440 minutos.")
+        if start and end and start >= end:
+            self.add_error("end_time", "La hora de finalización debe ser posterior a la hora de inicio.")
+        if self.court and day and start and end and start < end:
+            conflicts = CourtSchedule.objects.filter(court=self.court, day_of_week=day, start_time__lt=end, end_time__gt=start)
+            if self.instance.pk:
+                conflicts = conflicts.exclude(pk=self.instance.pk)
+            if conflicts.exists():
+                raise forms.ValidationError("El horario se duplica o se superpone con otro bloque de este día.")
+        return cleaned
