@@ -317,6 +317,13 @@ def calculate_reservation_values(
         Decimal("0.01")
     )
 
+    from marketing.pricing import applicable_promotion
+    base_price = total_amount
+    promotion = applicable_promotion(court, reservation_date, start_time, end_time)
+    percentage = promotion.discount_percentage if promotion else Decimal("0")
+    discount = (base_price * percentage / Decimal("100")).quantize(Decimal("0.01"))
+    total_amount = base_price - discount
+
     deposit_percentage = (
         court.venue.deposit_percentage
     )
@@ -337,6 +344,11 @@ def calculate_reservation_values(
     )
 
     return {
+        "base_price": base_price,
+        "promotion": promotion,
+        "discount_percentage": percentage,
+        "discount_amount": discount,
+        "final_price": total_amount,
         "duration_hours": duration_hours,
         "total_amount": total_amount,
         "deposit_percentage": deposit_percentage,
@@ -450,6 +462,11 @@ def create_pending_reservation(
         start_time=start_time,
         end_time=end_time,
         total_amount=values["total_amount"],
+        base_amount=values["base_price"],
+        promotion=values["promotion"],
+        promotion_name=values["promotion"].name if values["promotion"] else "",
+        discount_percentage=values["discount_percentage"],
+        discount_amount=values["discount_amount"],
         deposit_required=values["deposit_required"],
         remaining_amount=values["remaining_amount"],
         reservation_status="PENDING_PAYMENT",
@@ -640,6 +657,9 @@ def cancel_reservation(
             "Solo las reservas confirmadas "
             "pueden cancelarse."
         )
+
+    if not reservation.can_cancel:
+        raise ValidationError("Esta reserva ya no puede cancelarse porque el horario reservado ya comenzó o finalizó.")
 
     reservation.reservation_status = (
         "CANCELLED"

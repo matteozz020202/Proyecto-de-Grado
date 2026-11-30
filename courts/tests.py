@@ -58,7 +58,7 @@ class VenueDetailTests(TestCase):
         self.url = reverse("courts:canchas_establecimiento", args=[self.venue.pk])
 
     def test_public_detail_shows_only_active_courts_of_current_venue(self):
-        with self.assertNumQueries(2):
+        with self.assertNumQueries(3):
             response = self.client.get(self.url)
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Arena Norte")

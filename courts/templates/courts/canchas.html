@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="{% static 'users/css/home.css' %}">
 <link rel="stylesheet" href="{% static 'courts/css/catalog.css' %}">
 <link rel="stylesheet" href="{% static 'courts/css/venue_detail.css' %}">
+<link rel="stylesheet" href="{% static 'marketing/marketing.css' %}">
 <script src="{% static 'users/js/home.js' %}" defer></script>
 <script src="{% static 'courts/js/catalog.js' %}" defer></script>
 </head><body class="catalog-body">
@@ -38,6 +39,7 @@
 {% endfor %}
 </section>
 {% else %}<section class="catalog-empty"><h3>Este establecimiento no tiene canchas disponibles actualmente.</h3><p>Puedes explorar otros establecimientos para organizar tu partido.</p><a class="button button-outline" href="{% url 'courts:establecimientos' %}">Ver establecimientos</a></section>{% endif %}
+{% if venue_posts %}<section class="venue-news"><h2>Actualidad del establecimiento</h2>{% include 'marketing/venue_updates.html' with posts=venue_posts %}</section>{% endif %}
 </main><footer class="catalog-footer"><a href="{% url 'users:home' %}">Cancha Lista</a><p>Encuentra, reserva, juega.</p></footer>
 </div>{% include 'chatbot/widget.html' %}
 </body></html>

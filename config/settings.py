@@ -140,6 +140,7 @@ INSTALLED_APPS = [
     'users.apps.UsersConfig',
     'courts.apps.CourtsConfig',
     'reservations.apps.ReservationsConfig',
+    'marketing.apps.MarketingConfig',
     'chatbot.apps.ChatbotConfig',
 ]
 

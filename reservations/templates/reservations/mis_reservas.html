@@ -161,7 +161,8 @@
 
             <!-- Reservas confirmadas -->
 
-            {% if reserva.reservation_status == 'CONFIRMED' %}
+            {% if reserva.discount_amount %}<p class="reservation-meta">Promoción: {{ reserva.promotion_name }} · {% language 'es-co' %}{{ reserva.discount_percentage|floatformat:'-2' }}% · Ahorro: ${{ reserva.discount_amount|floatformat:'0g' }}{% endlanguage %}</p>{% endif %}
+            {% if reserva.can_cancel %}
 
             <form method="post" action="{% url 'reservations:cancelar_reserva' reserva.pk %}"
                 onsubmit="return confirm('¿Estás seguro de que deseas cancelar esta reserva?');">

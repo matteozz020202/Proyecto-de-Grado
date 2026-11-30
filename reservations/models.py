@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.utils import timezone
 from django.core.exceptions import ValidationError
 
 from courts.models import Court
@@ -112,6 +113,17 @@ class Reservation(models.Model):
         choices=DATA_SOURCES,
         default="SYSTEM"
     )
+
+    promotion = models.ForeignKey("marketing.Promotion", on_delete=models.SET_NULL, null=True, blank=True, related_name="reservations")
+    promotion_name = models.CharField(max_length=150, blank=True)
+    base_amount = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
+    discount_percentage = models.DecimalField(max_digits=5, decimal_places=2, default=0)
+    discount_amount = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+
+    @property
+    def can_cancel(self):
+        from .services import get_reservation_datetime
+        return self.reservation_status == "CONFIRMED" and get_reservation_datetime(self.reservation_date, self.start_time) > timezone.now()
 
     class Meta:
         db_table = "reservations"

@@ -1,0 +1,12 @@
+{% load i18n %}
+<section class="news-feed" aria-label="Publicaciones">
+{% for post in posts %}
+<article class="editorial-post" aria-labelledby="post-title-{{ post.pk }}">
+    <header class="editorial-header"><div><a class="editorial-venue" href="{% url 'courts:canchas_establecimiento' post.venue_id %}">{{ post.venue.venue_name }}</a><time datetime="{{ post.publish_at|date:'c' }}">{% language 'es-co' %}{{ post.publish_at|date:'j M Y' }}{% endlanguage %}</time></div><span class="post-type">{{ post.get_post_type_display }}</span></header>
+    <a class="editorial-media" href="{% url 'marketing:post_detail' post.pk %}" aria-label="Leer {{ post.title }}">{% include 'marketing/post_image.html' with image_class='editorial-image' %}</a>
+    <div class="editorial-body"><h2 id="post-title-{{ post.pk }}"><a href="{% url 'marketing:post_detail' post.pk %}">{{ post.title }}</a></h2><p class="editorial-excerpt">{{ post.description|truncatechars:420|linebreaksbr }}</p>{% if post.expires_at %}<p class="editorial-date">Hasta <time datetime="{{ post.expires_at|date:'c' }}">{{ post.expires_at|date:'d/m/Y H:i' }}</time></p>{% endif %}
+    {% if post.post_type == 'PROMOTION' %}<a class="editorial-cta" href="{% url 'marketing:post_detail' post.pk %}">Ver promoción <span aria-hidden="true">→</span></a>{% else %}<a class="editorial-cta" href="{{ post.destination_url }}">Ver establecimiento <span aria-hidden="true">→</span></a>{% endif %}
+    </div>
+</article>
+{% endfor %}
+</section>

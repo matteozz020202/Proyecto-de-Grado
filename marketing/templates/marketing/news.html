@@ -1,0 +1,9 @@
+{% extends 'reservations/booking_base.html' %}{% load static %}
+{% block title %}Novedades y promociones{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'marketing/marketing.css' %}"><script src="{% static 'courts/js/catalog.js' %}" defer></script>{% endblock %}
+{% block content %}<header class="catalog-heading"><h1>Novedades y <span>promociones</span></h1><p>Descubre lo que está pasando en nuestros establecimientos.</p></header>
+<nav class="news-filters" aria-label="Filtrar publicaciones">
+<a href="{% url 'marketing:news' %}"{% if not selected_type %} aria-current="page"{% endif %}>Todos</a>
+{% for value,label in post_types %}<a href="?tipo={{ value }}"{% if selected_type == value %} aria-current="page"{% endif %}>{% if value == 'PROMOTION' %}Promociones{% elif value == 'EVENT' %}Eventos{% else %}Novedades{% endif %}</a>{% endfor %}
+</nav>
+{% if page %}{% include 'marketing/post_cards.html' with posts=page %}{% else %}<section class="catalog-empty"><h2>No hay publicaciones disponibles por ahora.</h2><a class="button button-outline" href="{% url 'courts:establecimientos' %}">Ver establecimientos</a></section>{% endif %}{% include 'marketing/pagination.html' %}{% endblock %}
