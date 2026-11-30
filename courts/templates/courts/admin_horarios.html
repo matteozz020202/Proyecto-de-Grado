@@ -1,0 +1,26 @@
+{% extends 'users/admin_base.html' %}
+{% load static %}
+{% block title %}Horarios de {{ court.court_name }}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'courts/css/admin_courts.css' %}?v=6">{% endblock %}
+{% block main_class %}admin-courts-page{% endblock %}
+{% block content %}
+<section class="admin-courts-shell">
+    {% for message in messages %}<div class="alert alert-{{ message.tags|default:'info' }}">{{ message }}</div>{% endfor %}
+    <div class="schedule-heading">
+        <div><h1 class="admin-courts-title">Horarios</h1><p class="admin-courts-description">{{ court.venue.venue_name }} · {{ court.court_name }}</p></div>
+        <a href="{% url 'courts:admin_crear_horario' court.pk %}" class="admin-save-btn">Agregar horario</a>
+    </div>
+    <div class="schedule-list">
+        {% for schedule in schedules %}
+        <article class="schedule-row">
+            <div><strong>{{ schedule.get_day_of_week_display }}</strong><span>{{ schedule.start_time|time:'H:i' }} – {{ schedule.end_time|time:'H:i' }} · turnos de {{ schedule.slot_duration_minutes }} min · {% if schedule.is_active %}Activo{% else %}Inactivo{% endif %}</span></div>
+            <div class="schedule-actions">
+                <a href="{% url 'courts:admin_editar_horario' schedule.pk %}" class="admin-edit-btn">Editar</a>
+                <form method="post" action="{% url 'courts:admin_eliminar_horario' schedule.pk %}" onsubmit="return confirm('¿Eliminar este horario?');">{% csrf_token %}<button class="admin-danger-btn" type="submit">Eliminar</button></form>
+            </div>
+        </article>
+        {% empty %}<p class="empty-courts">Esta cancha aún no tiene horarios configurados.</p>{% endfor %}
+    </div>
+    <div class="admin-form-actions"><a href="{% url 'courts:admin_canchas' %}" class="admin-cancel-btn">Volver a gestión</a></div>
+</section>
+{% endblock %}

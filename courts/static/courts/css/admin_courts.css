@@ -302,3 +302,23 @@
         white-space:nowrap;
     }
 }
+
+.venue-admin-actions,.court-admin-actions,.schedule-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.venue-admin-actions{justify-content:flex-end}
+.court-admin-actions{margin-top:16px;align-items:stretch}
+.court-admin-actions form{margin:0}
+.admin-danger-btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 16px;border:1px solid rgba(255,110,110,.45);border-radius:10px;background:rgba(120,20,20,.25);color:#ffd5d5;font-weight:700;cursor:pointer}
+.schedule-heading{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:24px}
+.schedule-list{display:grid;gap:12px}
+.schedule-row{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:18px;border:1px solid var(--home-border);border-radius:16px;background:rgba(32,43,27,.72)}
+.schedule-row strong,.schedule-row span{display:block}
+.schedule-row strong{color:#fff}
+.schedule-row span{margin-top:5px;color:var(--home-muted)}
+.admin-check-group{display:flex;gap:10px;align-items:center}
+.admin-check-group label{margin:0}
+.admin-check-group input{width:18px;height:18px}
+
+@media(max-width:600px){
+    .venue-admin-actions,.schedule-heading,.schedule-row{align-items:stretch;flex-direction:column}
+    .venue-admin-actions a,.schedule-actions a,.schedule-actions button{width:100%}
+}

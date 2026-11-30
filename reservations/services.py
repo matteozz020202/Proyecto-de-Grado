@@ -185,6 +185,9 @@ def get_availability(
     on a specific date.
     """
 
+    if not court.is_active or not court.venue.is_active:
+        return []
+
     # Expire old temporary reservations first.
     expire_pending_reservations()
 
@@ -374,6 +377,9 @@ def create_pending_reservation(
         .select_for_update()
         .get(pk=court.pk)
     )
+
+    if not court.is_active or not court.venue.is_active:
+        raise ValidationError("La cancha no está activa y no admite nuevas reservas.")
 
 
     # Expire reservations whose hold already ended.

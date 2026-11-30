@@ -33,9 +33,10 @@
                         <p>{{ venue.courts.count }} cancha{{ venue.courts.count|pluralize }}</p>
                     </div>
 
-                    <a href="{% url 'courts:admin_editar_establecimiento' venue.pk %}" class="admin-edit-btn">
-                        Editar establecimiento
-                    </a>
+                    <div class="venue-admin-actions">
+                        <a href="{% url 'courts:admin_crear_cancha' venue.pk %}" class="admin-save-btn">Nueva cancha</a>
+                        <a href="{% url 'courts:admin_editar_establecimiento' venue.pk %}" class="admin-edit-btn">Editar establecimiento</a>
+                    </div>
                 </div>
 
                 <div class="courts-admin-grid">
@@ -54,8 +55,16 @@
                             <p>{{ court.description|truncatechars:100 }}</p>
                             {% endif %}
                             <p class="court-admin-price">${{ court.price_per_hour|floatformat:"0g" }} / hora</p>
-                            <a href="{% url 'courts:admin_editar_cancha' court.pk %}" class="admin-edit-btn">Editar
-                                cancha</a>
+                            <div class="court-admin-actions">
+                                <a href="{% url 'courts:admin_editar_cancha' court.pk %}" class="admin-edit-btn">Editar cancha</a>
+                                <a href="{% url 'courts:admin_horarios_cancha' court.pk %}" class="admin-edit-btn">Administrar horarios</a>
+                                <form method="post" action="{% url 'courts:admin_cambiar_estado_cancha' court.pk %}"{% if court.is_active %} onsubmit="return confirm('¿Desactivar esta cancha? No recibirá nuevas reservas.');"{% endif %}>
+                                    {% csrf_token %}
+                                    <button type="submit" class="{% if court.is_active %}admin-danger-btn{% else %}admin-save-btn{% endif %}">
+                                        {% if court.is_active %}Desactivar cancha{% else %}Activar cancha{% endif %}
+                                    </button>
+                                </form>
+                            </div>
                         </div>
                     </div>
                     {% empty %}
