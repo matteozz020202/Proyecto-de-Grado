@@ -115,8 +115,9 @@
         </dl>
 
         <div class="checkout-pricing">
+        {% if valores.promotion %}<dl class="checkout-facts"><div><dt>Valor original</dt><dd>{% language 'es-co' %}${{ valores.base_price|floatformat:'0g' }}{% endlanguage %}</dd></div><div><dt>Descuento aplicado · {{ valores.promotion.name }} ({{ valores.discount_percentage|floatformat:'-2' }}%)</dt><dd>−{% language 'es-co' %}${{ valores.discount_amount|floatformat:'0g' }}{% endlanguage %}</dd></div></dl>{% endif %}
         <div class="checkout-total">
-            <span>Valor total</span>
+            <span>{% if valores.promotion %}Valor final{% else %}Valor total{% endif %}</span>
             <strong>
                 {% language 'es-co' %}
                     ${{ valores.total_amount|floatformat:'0g' }}

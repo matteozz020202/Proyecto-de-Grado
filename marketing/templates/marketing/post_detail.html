@@ -1,0 +1,8 @@
+{% extends 'reservations/booking_base.html' %}{% load static %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'marketing/marketing.css' %}"><script src="{% static 'courts/js/catalog.js' %}" defer></script>{% endblock %}
+{% block content %}<a class="availability-back" href="{% url 'marketing:news' %}">← Volver a novedades</a><article class="court-overview post-detail"><span class="post-type">{{ post.get_post_type_display }}</span><h1>{{ post.title }}</h1><p class="court-location">{{ post.venue.venue_name }}</p>
+<img class="venue-image" src="{% if post.image %}{{ post.image.url }}{% else %}{% static 'users/images/Fallback-image.jpg' %}{% endif %}" data-fallback="{% static 'users/images/Fallback-image.jpg' %}" alt="{{ post.title }}" width="5280" height="5451">
+<div class="post-description">{{ post.description|linebreaks }}</div>{% if post.expires_at %}<p>Vigencia de la publicación: hasta {{ post.expires_at|date:'d/m/Y H:i' }}</p>{% endif %}
+{% if post.promotion %}<p class="venue-address">Consulta disponibilidad para verificar la vigencia y condiciones del descuento. El precio se calcula según el horario elegido.</p>{% endif %}
+<a class="button button-primary" href="{{ post.destination_url }}">{% if post.promotion %}Ver disponibilidad{% else %}Ver establecimiento{% endif %}</a></article>{% endblock %}

@@ -43,7 +43,7 @@
                     <h2 id="hero-title"><span>ENCUENTRA TU CANCHA.</span><span>ARMA TU PARTIDO.</span></h2>
                     <p class="hero-description">Encuentra canchas, consulta sus horarios disponibles y reserva de forma sencilla desde un solo lugar.</p>
                     <div class="search-panel">
-                        <div><h3>¿Dónde jugamos?</h3><p>Elige un establecimiento, encuentra tu cancha y consulta sus horarios.</p></div>
+                        <div><a href="{% url 'marketing:news' %}" class="venue-back">Novedades y promociones →</a><h3>¿Dónde jugamos?</h3><p>Elige un establecimiento, encuentra tu cancha y consulta sus horarios.</p></div>
                         <a href="{% url 'courts:establecimientos' %}" class="button button-primary">Buscar canchas<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
                     </div>
                 </section>

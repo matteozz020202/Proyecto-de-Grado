@@ -130,7 +130,7 @@ class AdminPeriodLayoutTests(TestCase):
                 self.assertContains(response,'users/css/admin.css')
                 self.assertContains(response,'Cerrar sesión',count=1)
                 parser=Links();parser.feed(response.content.decode())
-                self.assertEqual([a['href'] for a in parser.links], [reverse('reservations:admin_dashboard'),reverse('reservations:admin_dashboard'),reverse('reservations:admin_reservas'),reverse('courts:admin_canchas'),reverse('users:profile')])
+                self.assertEqual([a['href'] for a in parser.links], [reverse('reservations:admin_dashboard'),reverse('reservations:admin_dashboard'),reverse('reservations:admin_reservas'),reverse('courts:admin_canchas'),reverse('marketing:admin_promotions'),reverse('marketing:admin_posts'),reverse('users:profile')])
                 self.assertEqual([a['href'] for a in parser.links if a.get('aria-current')=='page'],[reverse(active)])
 
     def test_normal_user_keeps_public_account_layout(self):

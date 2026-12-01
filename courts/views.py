@@ -13,6 +13,7 @@ from users.decorators import admin_required
 from .access import courts_for_user,venues_for_user
 from .forms import CourtForm,CourtScheduleForm,VenueForm
 from .models import Court,CourtSchedule,Venue
+from marketing.models import Post
 
 
 PROTECTED_FUTURE_STATUSES = ["PENDING_PAYMENT", "CONFIRMED", "COMPLETED"]
@@ -57,7 +58,7 @@ def establecimientos(request):
 def canchas_establecimiento(request,venue_id):
     venue=get_object_or_404(Venue,venue_id=venue_id,is_active=True)
     courts=Court.objects.filter(venue=venue,is_active=True).order_by("court_name","court_id")
-    return render(request,"courts/canchas.html",{"establecimiento":venue,"canchas":courts})
+    return render(request,"courts/canchas.html",{"establecimiento":venue,"canchas":courts,"venue_posts":Post.objects.published().filter(venue=venue).select_related("venue","promotion__court")[:6]})
 
 
 def disponibilidad_cancha(request,cancha_id):

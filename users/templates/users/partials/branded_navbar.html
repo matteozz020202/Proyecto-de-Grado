@@ -15,10 +15,13 @@
 <a href="{% url 'reservations:admin_dashboard' %}"{% if current == 'admin_dashboard' %} aria-current="page"{% endif %}>Dashboard</a>
 <a href="{% url 'reservations:admin_reservas' %}"{% if current == 'admin_reservas' or current == 'admin_crear_reserva' or current == 'admin_detalle_reserva' %} aria-current="page"{% endif %}>Reservas</a>
 <a href="{% url 'courts:admin_canchas' %}"{% if app == 'courts' %} aria-current="page"{% endif %}>Canchas</a>
+<a href="{% url 'marketing:admin_promotions' %}"{% if 'promotion' in current %} aria-current="page"{% endif %}>Promociones</a>
+<a href="{% url 'marketing:admin_posts' %}"{% if current == 'admin_posts' or current == 'post_create' or current == 'post_edit' %} aria-current="page"{% endif %}>Publicaciones</a>
 <a href="{% url 'users:profile' %}"{% if app == 'users' %} aria-current="page"{% endif %}>Mi perfil</a>
 <form class="admin-logout" method="post" action="{% url 'users:logout' %}">{% csrf_token %}<button class="account-logout" type="submit">Cerrar sesión</button></form>
 {% endwith %}
 {% elif account_nav %}
+<a href="{% url 'marketing:news' %}">Novedades</a>
 <a href="{% url 'courts:establecimientos' %}">Establecimientos</a>
 
 <a href="{% url 'reservations:mis_reservas' %}" {% if request.resolver_match.url_name == 'mis_reservas' %}aria-current="page"{% endif %}>
@@ -36,11 +39,12 @@
 
 {% else %}
 
+<a href="{% url 'marketing:news' %}"{% if request.resolver_match.app_name == 'marketing' %} aria-current="page"{% endif %}>Novedades</a>
 {% if not availability_nav and not hide_home %}
 <a href="{% url 'users:home' %}">Inicio</a>
 {% endif %}
 
-<a href="{% url 'courts:establecimientos' %}" {% if not navigation_admin %}aria-current="page"{% endif %}>
+<a href="{% url 'courts:establecimientos' %}" {% if not navigation_admin and request.resolver_match.app_name == 'courts' %}aria-current="page"{% endif %}>
     Establecimientos
 </a>
 

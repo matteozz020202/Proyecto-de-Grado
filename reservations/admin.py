@@ -38,6 +38,8 @@ class ReservationAdmin(admin.ModelAdmin):
 
     readonly_fields = (
         "created_at",
+        "promotion", "promotion_name", "base_amount",
+        "discount_percentage", "discount_amount",
     )
 
 

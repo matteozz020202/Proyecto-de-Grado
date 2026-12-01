@@ -1,0 +1,7 @@
+{% load i18n %}
+<ul class="venue-updates" aria-label="Publicaciones del establecimiento">
+{% for post in posts %}<li class="venue-update">
+<a class="update-media" href="{% url 'marketing:post_detail' post.pk %}" aria-label="Leer {{ post.title }}">{% include 'marketing/post_image.html' with image_class='update-thumbnail' %}</a>
+<div class="update-content"><span class="post-type">{{ post.get_post_type_display }}</span><h3><a href="{% url 'marketing:post_detail' post.pk %}">{{ post.title }}</a></h3><p class="update-excerpt">{{ post.description|truncatechars:140 }}</p><p class="editorial-date"><time datetime="{{ post.publish_at|date:'c' }}">{% language 'es-co' %}{{ post.publish_at|date:'j M Y' }}{% endlanguage %}</time>{% if post.expires_at %} · Hasta {{ post.expires_at|date:'d/m/Y' }}{% endif %}</p><a class="update-link" href="{% url 'marketing:post_detail' post.pk %}">{% if post.post_type == 'PROMOTION' %}Ver promoción{% else %}Ver publicación{% endif %} <span aria-hidden="true">→</span></a></div>
+</li>{% endfor %}
+</ul>

@@ -88,6 +88,11 @@ class PaymentExpirationConcurrencyTests(TransactionTestCase):
                         reservation
                     )
 
+                    # La política actual permite expirar checkouts sin ID.
+                    # Esta prueba protege un pago identificado y aún pendiente.
+                    payment.provider_transaction_id = "test-pending-concurrent"
+                    payment.save(update_fields=["provider_transaction_id"])
+
                     # Simular que el tiempo de retencion
                     # vence mientras la primera transaccion
                     # mantiene bloqueada la reserva.
