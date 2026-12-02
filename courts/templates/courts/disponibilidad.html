@@ -1,9 +1,9 @@
 {% load static i18n %}
 <!DOCTYPE html><html lang="es"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ cancha.court_name }} · Disponibilidad · Cancha Lista</title>
-<link rel="icon" href="{% static 'users/images/logo-icon.png' %}">
-<link rel="stylesheet" href="{% static 'users/css/home.css' %}">
+<title>{{ cancha.court_name }} · Disponibilidad · Cancha Fija</title>
+{% include 'users/partials/brand_meta.html' %}
+<link rel="stylesheet" href="{% static 'users/css/home.css' %}?v=cancha-fija-v1">
 <link rel="stylesheet" href="{% static 'courts/css/catalog.css' %}">
 <link rel="stylesheet" href="{% static 'courts/css/availability.css' %}">
 <link rel="stylesheet" href="{% static 'marketing/marketing.css' %}">
@@ -40,6 +40,6 @@
 {% else %}<p class="availability-empty">No hay horarios disponibles para esta fecha. Prueba con otra fecha.</p>{% endif %}</section>
 {% else %}{% if not error %}<div class="availability-empty"><p>Tu próximo partido empieza con una fecha.</p><p>Consulta los horarios disponibles antes de continuar con tu reserva.</p></div>{% endif %}{% endif %}
 </section></div></main>
-<footer class="catalog-footer"><a href="{% url 'users:home' %}">Cancha Lista</a><p>Encuentra, reserva, juega.</p></footer>
+<footer class="catalog-footer"><a href="{% url 'users:home' %}">Cancha Fija</a><p>Encuentra, reserva, juega.</p></footer>
 </div>{% include 'chatbot/widget.html' %}
 </body></html>

@@ -1,3 +1,6 @@
 from django.contrib import admin
 
-# Register your models here.
+# Solo presentación del sitio técnico de Django; permisos y registros no cambian.
+admin.site.site_header = "Cancha Fija · Administración"
+admin.site.site_title = "Cancha Fija"
+admin.site.index_title = "Administración"

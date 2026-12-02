@@ -1,4 +1,4 @@
-# Proyecto-de-Grado
+# Cancha Fija
 PLATAFORMA INTELIGENTE PARA LA GESTIÓN DE RESERVAS DE CANCHAS DE FÚTBOL SINTÉTICAS MEDIANTE INTELIGENCIA ARTIFICIAL
 
 ## Pruebas locales aisladas
@@ -204,7 +204,7 @@ Validación aislada:
 node --test tests/dashboard_insights.test.cjs
 ```
 
-### H4-05 — Home de Cancha Lista
+### H4-05 — Home de Cancha Fija
 
 El Index público usa los recursos oficiales locales en `users/static/users/images/`, conservados sin modificar. Incluye splash, navegación en la segunda sección, pasos de reserva y diseño adaptable. El color de marca se define como `--brand-lime: #32FF00` en `users/static/users/css/home.css`.
 

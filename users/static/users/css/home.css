@@ -11,13 +11,6 @@ img { display: block; }
 :focus-visible { outline: 3px solid var(--brand-lime); outline-offset: 5px; }
 .skip-link { position: absolute; top: 12px; left: 12px; transform: translateY(-180%); z-index: 20; padding: 12px 18px; background: var(--brand-lime); color: #10140f; border-radius: 10px; }
 .skip-link:focus { transform: none; }
-/* Ventanas sobre los PNG oficiales: ocultan el padding transparente sin editar los originales.
-   El wordmark muestra la línea del nombre; el tagline se presenta como texto accesible. */
-.brand-icon, .brand-wordmark { display: block; position: relative; overflow: hidden; flex: 0 0 auto; }
-.brand-icon { aspect-ratio: 509 / 511; }
-.brand-icon img { position: absolute; width: 268.37%; max-width: none; height: auto; left: -89%; top: -25.636%; }
-.brand-wordmark { aspect-ratio: 1125 / 78; }
-.brand-wordmark img { position: absolute; width: 121.422%; max-width: none; height: auto; left: -10.044%; top: -420.513%; }
 .splash { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 72px 24px 100px; background: var(--home-carbon) url('../images/home-background.png') center / cover no-repeat; }
 .splash-brand { width: 100%; text-align: center; }
 .splash-icon { width: clamp(128px,16vw,215px); margin: 0 auto 42px; }

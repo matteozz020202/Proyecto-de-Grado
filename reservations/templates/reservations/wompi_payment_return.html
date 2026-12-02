@@ -5,7 +5,7 @@
 <section class="confirmation-card payment-result" aria-labelledby="payment-result-title">
 <header class="confirmation-header"><h1 id="payment-result-title">Estado de tu reserva</h1><p>Reserva #{{ reserva.pk }}</p></header>
 {% if verification_message %}<p class="payment-message payment-message-warning" role="status">{{ verification_message }}</p>{% endif %}
-{% if resultado == "CONFIRMED" %}<div class="payment-result-state payment-result-success"><h2>Reserva confirmada</h2><p>Cancha Lista verificó el pago y confirmó tu reserva.</p></div>
+{% if resultado == "CONFIRMED" %}<div class="payment-result-state payment-result-success"><h2>Reserva confirmada</h2><p>Cancha Fija verificó el pago y confirmó tu reserva.</p></div>
 {% elif resultado == "REVIEW" %}<div class="payment-result-state payment-result-warning"><h2>Pago en revisión</h2><p>Existe una operación financiera que requiere conciliación. No realices otro pago mientras se revisa.</p></div>
 {% elif resultado == "REJECTED" %}<div class="payment-result-state payment-result-error"><h2>Pago no aprobado</h2><p>Wompi informó un resultado rechazado, anulado o con error. Tu reserva no fue confirmada.</p></div>
 {% elif resultado == "PENDING" %}<div class="payment-result-state payment-result-warning"><h2>Confirmación pendiente</h2><p>Aún no existe una aprobación verificada. Si ya pagaste, no repitas la operación mientras llega la notificación.</p></div>

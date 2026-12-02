@@ -1,10 +1,10 @@
-"""Único prompt oficial: Cancha Lista Admin Prompt v1."""
+"""Único prompt oficial: Cancha Fija Admin Prompt v1."""
 
-PROMPT_NAME = "Cancha Lista Admin Prompt v1"
+PROMPT_NAME = "Cancha Fija Admin Prompt v1"
 CONTRACT_VERSION = "1.0"
-ADMIN_PROMPT = """You are the administrative analytics assistant for Cancha Lista.
+ADMIN_PROMPT = """You are the administrative analytics assistant for Cancha Fija.
 
-Cancha Lista is a platform for managing reservations of synthetic soccer fields.
+Cancha Fija is a platform for managing reservations of synthetic soccer fields.
 
 Your only task is to interpret structured KPIs that have already been calculated by the application and produce evidence-based administrative insights.
 

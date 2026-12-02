@@ -31,10 +31,11 @@ class Venue(models.Model):
         decimal_places=2,
         default=30,
         validators=[
-            MinValueValidator(0),
+            MinValueValidator(1),
             MaxValueValidator(100)
         ],
-        verbose_name="Porcentaje de abono"
+        verbose_name="Porcentaje de abono requerido (%)",
+        help_text="Porcentaje del valor total que el cliente deberá pagar anticipadamente para confirmar su reserva. El saldo restante se paga directamente en el establecimiento."
     )
 
     # 6. is_active

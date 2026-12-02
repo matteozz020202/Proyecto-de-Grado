@@ -322,3 +322,7 @@
     .venue-admin-actions,.schedule-heading,.schedule-row{align-items:stretch;flex-direction:column}
     .venue-admin-actions a,.schedule-actions a,.schedule-actions button{width:100%}
 }
+
+.deposit-settings { border:0; border-top:1px solid var(--home-border); padding:22px 0 0; margin-top:24px; min-width:0; }
+.deposit-settings legend { float:none; width:auto; font-size:17px; line-height:1.5; font-weight:650; margin-bottom:16px; }
+.deposit-settings input { width:100%; }

@@ -19,6 +19,11 @@ class CourtInline(admin.TabularInline):
 
 @admin.register(Venue)
 class VenueAdmin(admin.ModelAdmin):
+    fieldsets = (
+        ("Información del establecimiento", {"fields": ("venue_name", "manager", "city", "address", "image", "is_active")}),
+        ("Configuración de reservas y pagos", {"fields": ("deposit_percentage",)}),
+    )
+
     list_display = (
         "venue_id",
         "venue_name",

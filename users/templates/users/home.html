@@ -4,26 +4,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Encuentra canchas, consulta sus horarios disponibles y reserva de forma sencilla con Cancha Lista.">
-    <title>Inicio · Cancha Lista</title>
-    <link rel="icon" type="image/png" href="{% static 'users/images/logo-icon.png' %}">
-    <link rel="stylesheet" href="{% static 'users/css/home.css' %}">
+    <meta name="description" content="Encuentra canchas, consulta sus horarios disponibles y reserva de forma sencilla con Cancha Fija.">
+    <title>Inicio · Cancha Fija</title>
+    {% include 'users/partials/brand_meta.html' %}
+    <link rel="stylesheet" href="{% static 'users/css/home.css' %}?v=cancha-fija-v1">
     <script src="{% static 'users/js/home.js' %}" defer></script>
 </head>
 <body>
     <a href="#home-principal" class="skip-link">Ir al contenido</a>
     <section class="splash" aria-labelledby="splash-title">
         <div class="splash-brand">
-            <span class="brand-icon splash-icon" aria-hidden="true"><img src="{% static 'users/images/logo-icon.png' %}" alt="" width="1366" height="768" fetchpriority="high"></span>
-            <h1 id="splash-title" class="splash-title"><span class="brand-wordmark splash-wordmark"><img src="{% static 'users/images/logo-horizontal.png' %}" alt="CANCHA LISTA" width="1366" height="768"></span></h1>
+            <span class="brand-icon splash-icon" aria-hidden="true"><img src="{% static 'users/branding/icon.svg' %}" alt="" width="571" height="571" fetchpriority="high"></span>
+            <h1 id="splash-title" class="splash-title"><span class="brand-wordmark splash-wordmark"><img src="{% static 'users/branding/logo-horizontal.svg' %}" alt="CANCHA FIJA" width="1119" height="85"></span></h1>
             <p class="splash-tagline">ENCUENTRA, RESERVA, JUEGA!</p>
         </div>
-        <a class="scroll-cue" href="#home-principal" aria-label="Explorar Cancha Lista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+        <a class="scroll-cue" href="#home-principal" aria-label="Explorar Cancha Fija"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
     </section>
     <main class="main-home" id="home-principal" tabindex="-1">
         <div class="home-shell">
             <nav class="home-nav{% if not request.user.is_authenticated %} home-nav--public{% endif %}" aria-label="Navegación principal">
-                <a href="{% url 'users:home' %}#home-principal" class="nav-brand" aria-label="Cancha Lista, inicio"><span class="brand-wordmark"><img src="{% static 'users/images/logo-horizontal.png' %}" alt="Cancha Lista" width="1366" height="768"></span></a>
+                <a href="{% url 'users:home' %}#home-principal" class="nav-brand" aria-label="Cancha Fija, inicio"><span class="brand-wordmark"><img src="{% static 'users/branding/logo-horizontal.svg' %}" alt="Cancha Fija" width="1119" height="85"></span></a>
                 <div class="nav-links">{% if request.user.is_authenticated %}{% include "users/partials/navigation_links.html" %}{% else %}<a href="{% url 'users:login' %}">Iniciar sesión</a>{% endif %}</div>
                 {% if request.user.is_authenticated %}
                 <details class="account-menu">
@@ -70,8 +70,8 @@
                     <article class="step"><span class="step-number">03</span><h3>¡Sal y juega!</h3><p>Recibe la confirmación y disfruta tu partido.</p></article>
                 </section>
             </div>
-            <section class="about" aria-labelledby="about-title"><div><p class="eyebrow">SOBRE CANCHA LISTA</p><h2 id="about-title">Menos vueltas.<br>Más fútbol.</h2></div><p>Cancha Lista reúne la consulta de canchas y horarios en un solo lugar para facilitar tus reservas. Una forma sencilla de organizar tu próximo partido y apoyar la administración de los establecimientos.</p></section>
-            <footer class="home-footer"><a class="footer-brand" href="#home-principal"><span class="brand-icon" aria-hidden="true"><img src="{% static 'users/images/logo-icon.png' %}" alt="" width="1366" height="768"></span><span>Cancha Lista</span></a><p>Encuentra, reserva, juega.</p><small>© {% now 'Y' %} Cancha Lista</small></footer>
+            <section class="about" aria-labelledby="about-title"><div><p class="eyebrow">SOBRE CANCHA FIJA</p><h2 id="about-title">Menos vueltas.<br>Más fútbol.</h2></div><p>Cancha Fija reúne la consulta de canchas y horarios en un solo lugar para facilitar tus reservas. Una forma sencilla de organizar tu próximo partido y apoyar la administración de los establecimientos.</p></section>
+            <footer class="home-footer"><a class="footer-brand" href="#home-principal"><span class="brand-icon" aria-hidden="true"><img src="{% static 'users/branding/icon.svg' %}" alt="" width="571" height="571"></span><span>Cancha Fija</span></a><p>Encuentra, reserva, juega.</p><small>© {% now 'Y' %} Cancha Fija</small></footer>
         </div>
     </main>
 {% include 'chatbot/widget.html' %}

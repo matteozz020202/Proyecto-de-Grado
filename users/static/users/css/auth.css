@@ -7,8 +7,6 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .auth-layout { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: 1fr 1fr; }
 .auth-panel { background: linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.4)), url('../images/home-background.png') center / cover; padding: 32px 48px; display: flex; align-items: center; justify-content: center; }
 .auth-content { width: 100%; max-width: 490px; }
-.auth-brand { display: block; position: relative; overflow: hidden; width: 100%; aspect-ratio: 1125 / 152; margin: 0 auto 28px; }
-.auth-brand img { position: absolute; width: 121.422%; height: auto; max-width: none; left: -10.044%; top: -215.79%; }
 .auth-tabs { display: flex; padding: 4px; background: rgba(102,112,94,.45); border: 1px solid rgba(255,255,255,.14); border-radius: 18px; margin: 0 auto 20px; }
 .auth-tabs a { flex: 1; text-align: center; padding: 13px 8px; border-radius: 14px; font-size: 14px; font-weight: 600; }
 .auth-tabs a[aria-current] { color: var(--brand-lime); background: rgba(7,14,5,.8); box-shadow: inset 3px 0 var(--brand-lime); }

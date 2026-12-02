@@ -1,0 +1,9 @@
+/* Los SVG encuadran los PNG oficiales sin alterar sus píxeles ni proporciones. */
+.brand-icon,.brand-wordmark { display:block; position:relative; overflow:hidden; flex:0 0 auto; }
+.brand-icon { aspect-ratio:1; }
+.brand-wordmark { aspect-ratio:1119 / 85; }
+.brand-icon img,.brand-wordmark img { display:block; width:100%; height:100%; max-width:100%; object-fit:contain; }
+.auth-brand { display:block; width:100%; aspect-ratio:1119 / 172; margin:0 auto 28px; }
+.auth-brand img { display:block; width:100%; height:100%; max-width:100%; object-fit:contain; }
+
+.admin-brand-logo { display:block; width:220px; max-width:100%; height:auto; object-fit:contain; }

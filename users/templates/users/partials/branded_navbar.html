@@ -1,9 +1,9 @@
 {% load static %}
 <nav class="home-nav catalog-nav" aria-label="Navegación principal">
 
-<a class="nav-brand" href="{% if admin_nav %}{% url 'reservations:admin_dashboard' %}{% else %}{% url 'users:home' %}{% endif %}" aria-label="Cancha Lista{% if not admin_nav %}, inicio{% endif %}">
+<a class="nav-brand" href="{% if admin_nav %}{% url 'reservations:admin_dashboard' %}{% else %}{% url 'users:home' %}{% endif %}" aria-label="Cancha Fija{% if not admin_nav %}, inicio{% endif %}">
     <span class="brand-wordmark">
-        <img src="{% static 'users/images/logo-horizontal.png' %}" alt="Cancha Lista" width="1366" height="768">
+        <img src="{% static 'users/branding/logo-horizontal.svg' %}" alt="Cancha Fija" width="1119" height="85">
     </span>
 </a>
 
