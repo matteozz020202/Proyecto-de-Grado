@@ -53,7 +53,7 @@ No configures esta URL en producción. El formulario enviará como retorno:
 https://DOMINIO-NGROK/reservas/wompi/resultado/ID_RESERVA/
 ```
 
-Wompi añadirá el parámetro `id` de la transacción. Cancha Lista consulta ese ID desde el backend y valida referencia, monto, moneda y pertenencia antes de actualizar datos. El webhook firmado sigue siendo el mecanismo principal.
+Wompi añadirá el parámetro `id` de la transacción. Cancha Fija consulta ese ID desde el backend y valida referencia, monto, moneda y pertenencia antes de actualizar datos. El webhook firmado sigue siendo el mecanismo principal.
 
 ## Comprobaciones seguras
 

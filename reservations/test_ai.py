@@ -70,7 +70,7 @@ class ContractTests(SimpleTestCase):
 
     def test_official_prompt_and_version(self):
         self.assertEqual(CONTRACT_VERSION, "1.0")
-        self.assertEqual(PROMPT_NAME, "Cancha Lista Admin Prompt v1")
+        self.assertEqual(PROMPT_NAME, "Cancha Fija Admin Prompt v1")
         for rule in ("Generate at most 5 insights", "Spanish", "Never alter an evidence value",
                      "return an empty insights array", "Preserve ties"):
             self.assertIn(rule, ADMIN_PROMPT)

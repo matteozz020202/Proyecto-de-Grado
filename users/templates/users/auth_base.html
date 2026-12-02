@@ -3,15 +3,15 @@
 <!DOCTYPE html>
 <html lang="es"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if register %}Crear cuenta{% else %}Iniciar sesión{% endif %} · Cancha Lista</title>
-<link rel="icon" href="{% static 'users/images/logo-icon.png' %}">
-<link rel="stylesheet" href="{% static 'users/css/auth.css' %}">
+<title>{% if register %}Crear cuenta{% else %}Iniciar sesión{% endif %} · Cancha Fija</title>
+{% include 'users/partials/brand_meta.html' %}
+<link rel="stylesheet" href="{% static 'users/css/auth.css' %}?v=cancha-fija-v1">
 <script src="{% static 'users/js/auth.js' %}" defer></script>
 </head><body>
 <main class="auth-layout">
 <section class="auth-panel" aria-labelledby="auth-title">
 <div class="auth-content">
-<a class="auth-brand" href="{% url 'users:home' %}" aria-label="Cancha Lista, volver al Index"><img src="{% static 'users/images/logo-horizontal.png' %}" alt="Cancha Lista. Encuentra, reserva, juega." width="1366" height="768"></a>
+<a class="auth-brand" href="{% url 'users:home' %}" aria-label="Cancha Fija, volver al Index"><img src="{% static 'users/branding/logo-auth.svg' %}" alt="Cancha Fija. Encuentra, reserva, juega." width="1119" height="172"></a>
 <nav class="auth-tabs" aria-label="Acceso a tu cuenta">
 <a href="{% url 'users:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}" {% if not register %}aria-current="page"{% endif %}>Iniciar sesión</a>
 <a href="{% url 'users:register' %}{% if next %}?next={{ next|urlencode }}{% endif %}" {% if register %}aria-current="page"{% endif %}>Crear cuenta</a>
@@ -34,7 +34,7 @@
 </form>
 <p class="auth-switch">{% if register %}¿Ya tienes una cuenta? <a href="{% url 'users:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Iniciar sesión</a>{% else %}¿No tienes una cuenta? <a href="{% url 'users:register' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Crear cuenta</a>{% endif %}</p>
 </div>
-<a class="back-index" href="{% url 'users:home' %}">← Volver a Cancha Lista</a>
+<a class="back-index" href="{% url 'users:home' %}">← Volver a Cancha Fija</a>
 </div>
 </section>
 <aside class="auth-photo" aria-labelledby="photo-title">

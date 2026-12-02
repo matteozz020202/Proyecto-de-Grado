@@ -48,9 +48,16 @@ class ImageAdminForm(forms.ModelForm):
 
 
 class VenueForm(ImageAdminForm):
+    def __init__(self, data=None, *args, **kwargs):
+        if data is not None and "deposit_percentage" not in data:
+            data = data.copy()
+            instance = kwargs.get("instance")
+            data["deposit_percentage"] = instance.deposit_percentage if instance is not None else Venue._meta.get_field("deposit_percentage").get_default()
+        super().__init__(data, *args, **kwargs)
+
     class Meta:
         model=Venue
-        fields=["venue_name","city","address","image"]
+        fields=["venue_name","city","address","image","deposit_percentage"]
         labels={
             "venue_name":"Nombre del establecimiento",
             "city":"Ciudad",
@@ -58,6 +65,7 @@ class VenueForm(ImageAdminForm):
             "image":"Cambiar imagen"
         }
         widgets={
+            "deposit_percentage":forms.NumberInput(attrs={"class":"form-control","min":"1","max":"100","step":"0.01","inputmode":"decimal"}),
             "venue_name":forms.TextInput(attrs={"class":"form-control","placeholder":"Nombre del establecimiento"}),
             "city":forms.TextInput(attrs={"class":"form-control","placeholder":"Ciudad"}),
             "address":forms.TextInput(attrs={"class":"form-control","placeholder":"Dirección"}),

@@ -324,8 +324,10 @@ def calculate_reservation_values(
     discount = (base_price * percentage / Decimal("100")).quantize(Decimal("0.01"))
     total_amount = base_price - discount
 
-    deposit_percentage = (
-        court.venue.deposit_percentage
+    # Validar también aquí: protege altas vía servicios aunque un valor inválido
+    # haya sido escrito por ORM/importaciones sin ejecutar full_clean().
+    deposit_percentage = court.venue._meta.get_field("deposit_percentage").clean(
+        court.venue.deposit_percentage, court.venue
     )
 
     deposit_required = (

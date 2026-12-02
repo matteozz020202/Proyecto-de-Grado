@@ -1,7 +1,7 @@
 {% extends 'users/admin_base.html' %}
 {% load i18n static %}
 {% block title %}Editar establecimiento{% endblock %}
-{% block extra_head %}<link rel="stylesheet" href="{% static 'courts/css/admin_courts.css' %}?v=4">{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'courts/css/admin_courts.css' %}?v=deposit-settings-v1">{% endblock %}
 {% block main_class %}admin-courts-page{% endblock %}
 {% block content %}
         <section class="admin-form-card">
@@ -71,6 +71,16 @@
                     {{ form.remove_image.errors }}
                 </div>
                 {% endif %}
+
+                <fieldset class="deposit-settings">
+                    <legend>Configuración de reservas y pagos</legend>
+                    <div class="admin-form-group">
+                        {{ form.deposit_percentage.label_tag }}
+                        {{ form.deposit_percentage }}
+                        <p id="{{ form.deposit_percentage.auto_id }}_helptext" class="text-muted small mt-2">{{ form.deposit_percentage.help_text }}</p>
+                        {{ form.deposit_percentage.errors }}
+                    </div>
+                </fieldset>
 
                 <div class="admin-form-actions">
                     <a href="{% url 'courts:admin_canchas' %}" class="admin-cancel-btn">Cancelar</a>

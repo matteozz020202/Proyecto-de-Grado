@@ -2,9 +2,9 @@
 <!DOCTYPE html>
 <html lang="es"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Establecimientos · Cancha Lista</title>
-<link rel="icon" href="{% static 'users/images/logo-icon.png' %}">
-<link rel="stylesheet" href="{% static 'users/css/home.css' %}">
+<title>Establecimientos · Cancha Fija</title>
+{% include 'users/partials/brand_meta.html' %}
+<link rel="stylesheet" href="{% static 'users/css/home.css' %}?v=cancha-fija-v1">
 <link rel="stylesheet" href="{% static 'courts/css/catalog.css' %}">
 <script src="{% static 'users/js/home.js' %}" defer></script>
 <script src="{% static 'courts/js/catalog.js' %}" defer></script>
@@ -28,6 +28,6 @@
 {% endfor %}
 </section>
 {% else %}<section class="catalog-empty"><h2>Tu próximo partido está por llegar.</h2><p>Aún no hay establecimientos activos. Vuelve a consultar más adelante.</p><a class="button button-outline" href="{% url 'users:home' %}">Volver al inicio</a></section>{% endif %}
-</main><footer class="catalog-footer"><a href="{% url 'users:home' %}">Cancha Lista</a><p>Encuentra, reserva, juega.</p></footer>
+</main><footer class="catalog-footer"><a href="{% url 'users:home' %}">Cancha Fija</a><p>Encuentra, reserva, juega.</p></footer>
 </div>{% include 'chatbot/widget.html' %}
 </body></html>
